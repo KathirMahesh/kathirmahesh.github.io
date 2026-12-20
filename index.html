@@ -59,6 +59,7 @@ a:focus-visible,button:focus-visible,.rail:focus-visible{outline:2px solid #fff;
 .card li{margin-bottom:6px}
 .tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font-size:13px;font-weight:500;background:#f5f5f7;border-radius:980px;padding:5px 12px}
+.card .gh{font-size:15px;font-weight:600;text-decoration:none;color:#0066cc}.card.dark .gh{color:#2997ff}.card .gh:hover{text-decoration:underline}
 .card.dark{background:#1d1d1f;color:#f5f5f7}.card.dark p{color:#a1a1a6}.card.dark .k{color:#86868b}.card.dark .tags span{background:#2d2d2f}
 .ctrls{display:flex;justify-content:flex-end;gap:12px;margin-top:20px}
 .ctrls button{width:44px;height:44px;border-radius:50%;border:0;background:#e8e8ed;color:#1d1d1f;font-size:22px;cursor:pointer}
@@ -246,12 +247,12 @@ footer{border-top:1px solid #1d1d1f;color:#6e6e73;font-size:12px;padding:22px 0}
 
   const projects = [
     {k:"ClickPOS internship", t:"POS hardware integration.", d:"A browser-based point-of-sale app that drives real receipt printers and cash drawers.", b:["API-driven print and cash drawer payloads","Found why one printer model ignored a command","Verified every fix on real hardware"], tags:["C#","ASP.NET","JavaScript","WebUSB","SQL Server"], dark:false},
-    {k:"Personal project · AI agent", t:"Job ad screening agent.", d:"Reads a job ad, checks visa, clearance and experience rules first, then matches it to my real skills.", b:["Claude tool-use loop over plain Python tools","Unit-tested rules and an offline mode","Guardrails stop it claiming skills I don't have"], tags:["Python","Claude API","Tool use","Testing"], dark:true},
+    {k:"Personal project · AI agent", t:"Job ad screening agent.", d:"Reads a job ad, checks visa, clearance and experience rules first, then matches it to my real skills.", b:["Claude tool-use loop over plain Python tools","Unit-tested rules and an offline mode","Guardrails stop it claiming skills I don't have"], tags:["Python","Claude API","Tool use","Testing"], dark:true, link:"https://github.com/KathirMahesh/job-ad-screener"},
     {k:"Undergraduate capstone", t:"Licence plate recognition.", d:"Real-time recognition of licence plates from images and live video.", b:["Wrote the frame-processing code","Trained and evaluated the model","Improved accuracy on dark, blurry footage"], tags:["Python","OpenCV","Machine learning"], dark:false},
     {k:"RMIT Software Testing", t:"Web application testing.", d:"Manual and automated testing of web applications.", b:["Manual test cases from requirements","Automated UI tests with Selenium","Defects logged, results recorded"], tags:["Selenium","Manual testing","Automation"], dark:true}
   ];
   const rail = document.getElementById('rail');
-  rail.innerHTML = projects.map(p => `<article class="card${p.dark?' dark':''}"><span class="k">${esc(p.k)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tags">${p.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div></article>`).join('');
+  rail.innerHTML = projects.map(p => `<article class="card${p.dark?' dark':''}"><span class="k">${esc(p.k)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tags">${p.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${p.link?`<a class="gh" href="${esc(p.link)}">View code on GitHub →</a>`:''}</article>`).join('');
   const step = dir => { const c = rail.querySelector('.card'); rail.scrollBy({left: dir*(c.offsetWidth+20), behavior: reduce?'auto':'smooth'}); };
   document.getElementById('prev').addEventListener('click', () => step(-1));
   document.getElementById('next').addEventListener('click', () => step(1));
